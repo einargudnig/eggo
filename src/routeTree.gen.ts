@@ -18,6 +18,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char123LangChar125RouteImport } from './routes/{-$lang}'
 import { Route as ApiWorkOrderRouteImport } from './routes/api/work-order'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125AiRouteImport } from './routes/{-$lang}/ai'
 import { Route as Char123LangChar125VerkRouteImport } from './routes/{-$lang}/verk'
 
 const EnDotmdRoute = EnDotmdRouteImport.update({
@@ -65,6 +66,11 @@ const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   path: '/',
   getParentRoute: () => Char123LangChar125Route,
 } as any)
+const Char123LangChar125AiRoute = Char123LangChar125AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
 const Char123LangChar125VerkRoute = Char123LangChar125VerkRouteImport.update({
   id: '/verk',
   path: '/verk',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$lang}': typeof Char123LangChar125RouteWithChildren
   '/api/work-order': typeof ApiWorkOrderRoute
+  '/{-$lang}/ai': typeof Char123LangChar125AiRoute
   '/{-$lang}/verk': typeof Char123LangChar125VerkRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
 }
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/work-order': typeof ApiWorkOrderRoute
+  '/{-$lang}/ai': typeof Char123LangChar125AiRoute
   '/{-$lang}/verk': typeof Char123LangChar125VerkRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
 }
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$lang}': typeof Char123LangChar125RouteWithChildren
   '/api/work-order': typeof ApiWorkOrderRoute
+  '/{-$lang}/ai': typeof Char123LangChar125AiRoute
   '/{-$lang}/verk': typeof Char123LangChar125VerkRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
 }
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/{-$lang}'
     | '/api/work-order'
+    | '/{-$lang}/ai'
     | '/{-$lang}/verk'
     | '/{-$lang}/'
   fileRoutesByTo: FileRoutesByTo
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/sitemap.xml'
     | '/api/work-order'
+    | '/{-$lang}/ai'
     | '/{-$lang}/verk'
     | '/{-$lang}'
   id:
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/{-$lang}'
     | '/api/work-order'
+    | '/{-$lang}/ai'
     | '/{-$lang}/verk'
     | '/{-$lang}/'
   fileRoutesById: FileRoutesById
@@ -221,6 +233,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/ai': {
+      id: '/{-$lang}/ai'
+      path: '/ai'
+      fullPath: '/{-$lang}/ai'
+      preLoaderRoute: typeof Char123LangChar125AiRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
     '/{-$lang}/verk': {
       id: '/{-$lang}/verk'
       path: '/verk'
@@ -232,11 +251,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface Char123LangChar125RouteChildren {
+  Char123LangChar125AiRoute: typeof Char123LangChar125AiRoute
   Char123LangChar125VerkRoute: typeof Char123LangChar125VerkRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
 }
 
 const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
+  Char123LangChar125AiRoute: Char123LangChar125AiRoute,
   Char123LangChar125VerkRoute: Char123LangChar125VerkRoute,
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
 }

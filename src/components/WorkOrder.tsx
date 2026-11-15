@@ -27,10 +27,12 @@ type Props = {
   /** Destinations, pre-ticked from the symptoms picked in the hero. */
   chosen: readonly PartId[];
   onToggle: (id: PartId) => void;
+  /** Starting text for the message, e.g. the answers from the AI check. A new value resets the field. */
+  defaultMessage?: string | undefined;
 };
 
 /** The work order: a short pitch on the left, the form on the right, on one quiet card. */
-export function WorkOrder({ chosen, onToggle }: Props) {
+export function WorkOrder({ chosen, onToggle, defaultMessage }: Props) {
   const { lang, t } = useLang();
   const send = useServerFn(sendWorkOrder);
   const [state, setState] = useState<State>({ kind: "editing", invalid: [], error: "" });
@@ -180,7 +182,9 @@ export function WorkOrder({ chosen, onToggle }: Props) {
                     {t.order.message}
                   </label>
                   <textarea
-                    rows={3}
+                    key={defaultMessage}
+                    rows={defaultMessage ? 8 : 3}
+                    defaultValue={defaultMessage}
                     placeholder={t.order.messagePlaceholder}
                     {...fieldProps("message")}
                     {...stylex.props(styles.input, styles.textarea, invalid("message") && styles.invalid)}

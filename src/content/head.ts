@@ -8,7 +8,7 @@ const ogLocale = { is: "is_IS", en: "en_GB" } as const;
 export const pageHead = (lang: Lang, page: Page) => {
   const other = lang === "is" ? "en" : "is";
   const t = getDict(lang);
-  const { title, description } = page === "home" ? t.meta : t.workPage.meta;
+  const { title, description } = { home: t.meta, verk: t.workPage.meta, ai: t.aiCheck.meta }[page];
   const image = `${brand.url}/og-${lang}.png`;
   return {
     meta: [

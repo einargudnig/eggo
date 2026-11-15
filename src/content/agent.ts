@@ -8,8 +8,8 @@ import { partIds, parts as partData } from "./parts";
 import { isk, priceFrom } from "./pricing";
 import { caseIds, cases, clientLabel, troubleIds, troubles } from "./work";
 
-/** Pages people read: the homepage and the full work list. Paths are the same in both languages, under `/en` for English. */
-export type Page = "home" | "verk";
+/** Pages people read: the homepage, the full work list and the AI check. Paths are the same in both languages, under `/en` for English. */
+export type Page = "home" | "verk" | "ai";
 
 export const pagePath = (lang: Lang, page: Page = "home") => {
   const prefix = lang === "is" ? "" : "/en";
@@ -148,6 +148,7 @@ export const llmsTxt = () => {
       `[Eggó in English](${markdownUrl("en")}): services, recent work, process, contact`,
       `[Eggó á íslensku](${markdownUrl("is")}): the same content in Icelandic (the source language)`,
       `[Recent work](${pageUrl("en", "verk")}): every case in full, as HTML (the Markdown pages above carry the same text)`,
+      `[Can AI help?](${pageUrl("en", "ai")}): five questions for a person to answer about their own work, with a verdict in the browser`,
     ]),
     "",
     "## Acting for a person",

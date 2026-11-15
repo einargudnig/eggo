@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { isk, priceFrom } from "../src/content/pricing";
+import { isk, iskRange, priceFrom } from "../src/content/pricing";
 
 /** The keyboard paths verified on the mockup (docs/ACCESSIBILITY.md §3). */
 
@@ -39,6 +39,26 @@ test("phone: the suggestion bar follows the reader and leads to the work order",
   await bar.getByRole("button", { name: /Fá verð/ }).click();
   await expect(page.getByLabel("Nafn")).toBeFocused();
   await expect(bar).toHaveCount(0);
+});
+
+test("AI check: answering every question gives a verdict and fills in the work order", async ({ page }) => {
+  await page.goto("/ai");
+  const verdict = page.getByRole("complementary", { name: "Niðurstaða" });
+  await expect(verdict).toContainText("0 af 5 svarað");
+  const pick = (name: string) => page.getByRole("radio", { name }).check();
+  await pick("Reikningar, PDF og skjöl");
+  await pick("Daglega");
+  await pick("Sem texti: póstur, PDF, myndir");
+  await pick("Oftast, en stundum þarf að meta");
+  await pick("Það kostar, en einhver fer yfir");
+  await expect(verdict).toContainText("AI agent hentar.");
+  await expect(verdict).toContainText(iskRange("is", priceFrom["03"], 199_900));
+  await verdict.getByRole("button", { name: /Fá fast verð/ }).click();
+  await expect(page.getByLabel("Nafn")).toBeFocused();
+  const message = page.getByLabel("Hvað tekur of langan tíma?");
+  await expect(message).toHaveValue(/Daglega/);
+  await expect(message).toHaveValue(/2–6 vikur/);
+  await expect(page.getByRole("checkbox", { name: "AI agent", exact: true })).toBeChecked();
 });
 
 test("work order: errors are tied to fields, receipt takes focus", async ({ page }) => {

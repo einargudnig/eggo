@@ -1,4 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
+import { pagePath } from "../content/agent";
 import { partDomId, partIds, parts, type PartId } from "../content/parts";
 import { isk, priceFrom } from "../content/pricing";
 import { media } from "../design/media.stylex";
@@ -29,6 +30,12 @@ export function Parts({ lit }: { lit: readonly PartId[] }) {
                 <div {...stylex.props(styles.text)}>
                   <p {...stylex.props(styles.lead)}>{part.lead}</p>
                   <p {...stylex.props(styles.owns)}>{part.owns}</p>
+                  {id === "03" && (
+                    <a href={pagePath(lang, "ai")} {...stylex.props(ui.link, ui.focusRing, styles.check)}>
+                      {t.partsSection.aiLink}
+                      <span aria-hidden="true">{" →"}</span>
+                    </a>
+                  )}
                 </div>
                 <p {...stylex.props(styles.dist, ui.tabular)}>
                   <span>{part.time}</span>
@@ -71,6 +78,7 @@ const styles = stylex.create({
   text: { minWidth: 0 },
   lead: { margin: 0, textWrap: "pretty", maxWidth: "34em" },
   owns: { marginTop: space.s2, marginBottom: 0, fontSize: type.small, color: colors.muted },
+  check: { display: "inline-block", marginTop: space.s3, fontSize: type.small, fontWeight: 600 },
   dist: {
     margin: 0,
     display: "grid",

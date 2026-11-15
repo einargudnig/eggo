@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 /** docs/ACCESSIBILITY.md: zero axe violations in both languages and both themes. */
-for (const path of ["/", "/en", "/verk", "/en/verk"]) {
+for (const path of ["/", "/en", "/verk", "/en/verk", "/ai", "/en/ai"]) {
   for (const scheme of ["light", "dark"] as const) {
     test(`axe: ${path} ${scheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
@@ -37,6 +37,16 @@ test("the work page lists every case and links home and across languages", async
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/verk$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("the AI agents part links to the AI check, in both languages", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /Getur AI hjálpað þér/ }).click();
+  await expect(page).toHaveURL(/\/ai$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Getur AI hjálpað?" })).toBeVisible();
+  await page.goto("/en");
+  await page.getByRole("link", { name: /Can AI help you/ }).click();
+  await expect(page).toHaveURL(/\/en\/ai$/);
 });
 
 test("the homepage shows two cases and links to the rest", async ({ page }) => {

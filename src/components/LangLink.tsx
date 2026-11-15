@@ -6,13 +6,18 @@ import { colors, fonts, space, type } from "../design/tokens.stylex";
 import { paramFromLang } from "../i18n";
 import { useLang } from "../i18n/useLang";
 
+const routes = { home: "/{-$lang}", verk: "/{-$lang}/verk", ai: "/{-$lang}/ai" } as const satisfies Record<
+  Page,
+  string
+>;
+
 /** Switches to the same page in the other language. Named in the target language (ACCESSIBILITY.md #10). */
 export function LangLink({ page }: { page: Page }) {
   const { lang, t } = useLang();
   const other = lang === "is" ? "en" : "is";
   return (
     <Link
-      to={page === "verk" ? "/{-$lang}/verk" : "/{-$lang}"}
+      to={routes[page]}
       params={{ lang: paramFromLang(other) }}
       hrefLang={other}
       lang={other}

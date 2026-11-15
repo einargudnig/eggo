@@ -25,3 +25,9 @@ export const isk = (lang: "is" | "en", amount: number) =>
   lang === "is"
     ? `${new Intl.NumberFormat("de-DE").format(amount)} kr.`
     : `ISK ${new Intl.NumberFormat("en-US").format(amount)}`;
+
+/** `99.900–149.900 kr.` / `ISK 99,900–149,900`: one currency mark for the whole range. */
+export const iskRange = (lang: "is" | "en", low: number, high: number) =>
+  lang === "is"
+    ? `${new Intl.NumberFormat("de-DE").format(low)}–${isk("is", high)}`
+    : `${isk("en", low)}–${new Intl.NumberFormat("en-US").format(high)}`;

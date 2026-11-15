@@ -34,11 +34,12 @@ test("sitemap lists both languages and robots.txt points at it", async ({ reques
   expect(sitemap).toContain("<loc>https://eggo.is/en</loc>");
   expect(sitemap).toContain("<loc>https://eggo.is/verk</loc>");
   expect(sitemap).toContain("<loc>https://eggo.is/en/verk</loc>");
+  expect(sitemap).toContain("<loc>https://eggo.is/ai</loc>");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://eggo.is/sitemap.xml");
 });
 
-for (const path of ["/", "/en", "/verk", "/en/verk"]) {
+for (const path of ["/", "/en", "/verk", "/en/verk", "/ai", "/en/ai"]) {
   test(`head carries canonical, OG and valid JSON-LD: ${path}`, async ({ page }) => {
     await page.goto(path);
     const canonical = path === "/" ? "https://eggo.is/" : `https://eggo.is${path}`;

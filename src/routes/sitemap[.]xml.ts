@@ -3,7 +3,7 @@ import { pageUrl, type Page } from "../content/agent";
 import { langs } from "../i18n";
 import { textResponse } from "../server/respond";
 
-const pages: readonly Page[] = ["home", "verk"];
+const pages: readonly Page[] = ["home", "verk", "ai"];
 
 const alternates = (page: Page) =>
   langs

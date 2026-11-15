@@ -1,3 +1,4 @@
+import type { OptionId, QuestionId, VerdictId } from "../content/aiCheck";
 import type { PartId } from "../content/parts";
 import { isk, monthlyFee, priceFrom } from "../content/pricing";
 import type { SectionId } from "../content/sections";
@@ -86,6 +87,7 @@ export const is = {
   partsSection: {
     title: "Það sem ég smíða",
     body: "Fjórar tegundir verka, og ein fyrir þegar þú veist ekki enn hvað þarf.",
+    aiLink: "Getur AI hjálpað þér? Fimm spurningar",
     deal: "Verðin eru viðmið, ekki verðskrá. Hvert verk fær fast verð áður en ég byrja, og það er alltaf hægt að semja: minna umfang, verkið í áföngum eða greiðslum dreift.",
     note: `Öll verð án vsk. Eftir afhendingu er valfrjálst að ég hýsi og haldi við fyrir ${isk("is", monthlyFee)} á mánuði.`,
   },
@@ -311,6 +313,127 @@ export const is = {
       body: "Ein eða tvær setningar duga. Ég svara innan eins vinnudags með leið og fast verð.",
       cta: "Hafa samband",
     },
+  },
+  aiCheck: {
+    meta: {
+      title: "Getur AI hjálpað þér? — Eggó",
+      description:
+        "Fimm spurningar um vinnuna sem tekur tíma. Svarið segir hvort AI agent, einföld tenging eða kerfi hentar, og hvað það kostar.",
+    },
+    title: "Getur AI hjálpað?",
+    intro:
+      "Fimm spurningar um vinnuna sem tekur tíma hjá þér. Þú færð hreinskilið svar strax, líka ef AI er ekki rétta tólið.",
+    form: "Spurningar um AI",
+    answered: "svarað",
+    of: "af",
+    questions: {
+      task: {
+        legend: "Hvað tekur mestan tíma?",
+        options: {
+          documents: "Reikningar, PDF og skjöl",
+          inquiries: "Tölvupóstar og fyrirspurnir",
+          copying: "Að afrita gögn á milli kerfa",
+          reports: "Skýrslur og samantektir",
+          unsure: "Veit ekki alveg",
+        },
+      },
+      often: {
+        legend: "Hve oft?",
+        options: { daily: "Daglega", weekly: "Vikulega", monthly: "Mánaðarlega", rarely: "Sjaldnar" },
+      },
+      input: {
+        legend: "Hvernig berst verkið til ykkar?",
+        options: {
+          freeText: "Sem texti: póstur, PDF, myndir",
+          sheets: "Í Excel eða Google Sheets",
+          systems: "Í kerfum sem við notum nú þegar",
+          scattered: "Út um allt",
+        },
+      },
+      rules: {
+        legend: "Er alltaf ljóst hvað á að gera?",
+        options: {
+          fixed: "Já, sömu reglur í hvert sinn",
+          judgement: "Oftast, en stundum þarf að meta",
+          everyCase: "Nei, hvert tilvik er sérstakt",
+        },
+      },
+      stakes: {
+        legend: "Hvað gerist ef mistök verða?",
+        options: {
+          low: "Lítið, auðvelt að laga",
+          reviewed: "Það kostar, en einhver fer yfir",
+          serious: "Alvarlegt: peningar, lög eða öryggi",
+        },
+      },
+    } satisfies { [Q in QuestionId]: { legend: string; options: Record<OptionId<Q>, string> } },
+    resultTitle: "Niðurstaða",
+    resultEmpty: "Svaraðu öllum spurningunum og þá birtist niðurstaðan hér.",
+    verdicts: {
+      agent: {
+        title: "AI agent hentar.",
+        body: "Verkið kemur sem texti, kallar á mat og mistök nást áður en þau valda skaða. Þetta gerir agent vel: hann vinnur verkið og spyr þig þegar hann er óviss.",
+      },
+      connect: {
+        title: "Þú þarft ekki AI.",
+        body: "Þegar sömu reglur gilda í hvert sinn er venjuleg tenging á milli kerfa ódýrari og öruggari en AI. Hún gerir það sama í hvert skipti.",
+      },
+      system: {
+        title: "Fyrst kerfi, svo AI.",
+        body: "Á meðan verkið býr í töflureiknum hefur AI ekkert traust að byggja á. Lítið kerfi með réttindum leysir mest af vandanum, og agent getur bæst við seinna.",
+      },
+      map: {
+        title: "Byrjum á að kortleggja.",
+        body: "Það er ekki enn ljóst hvert tíminn fer. Á einni viku kortleggjum við hver gerir hvað, og þá sést hvort AI, tenging eða kerfi borgar sig.",
+      },
+      small: {
+        title: "Lítið verk, eða ekkert.",
+        body: "Það sem gerist sjaldan borgar sig sjaldan að smíða stórt. Kannski dugar verk sem tekur einn eða tvo daga, kannski ekkert. Ég segi þér það hreinskilnislega.",
+      },
+    } satisfies Record<VerdictId, { title: string; body: string }>,
+    estimate: {
+      outcome: "Það sem breytist",
+      how: "Svona myndi ég leysa það",
+      time: "Tími",
+      price: "Verð",
+      smallTime: "1–2 dagar",
+    },
+    outcomes: {
+      documents: "Reikningar og skjöl skrást sjálf. Þú ferð bara yfir undantekningarnar.",
+      inquiries: "Algengum fyrirspurnum er svarað eða þær flokkaðar áður en þú opnar pósthólfið.",
+      copying: "Gögnin fara sjálf á réttan stað, einu sinni, án þess að neinn afriti.",
+      reports: "Skýrslan bíður tilbúin þegar þú þarft á henni að halda.",
+      unsure: "Þú veist hvert tíminn fer og hvað er rétt að laga fyrst.",
+    } satisfies Record<OptionId<"task">, string>,
+    steps: {
+      agent: [
+        "Við förum saman yfir 20–30 raunveruleg dæmi og skrifum niður hvað er rétt svar.",
+        "Agent vinnur verkið og spyr þig þegar hann er óviss. Fyrstu vikurnar fer ekkert út án þíns samþykkis.",
+        "Dæmin verða að prófum sem þurfa að standast áður en hann fær meira sjálfstæði.",
+      ],
+      connect: [
+        "Við skráum reglurnar: hvað fer hvert og hvenær.",
+        "Ég tengi kerfin beint, án AI, svo sama inntak gefur alltaf sömu niðurstöðu.",
+        "Þú færð tilkynningu ef eitthvað stoppar, í stað þess að uppgötva það seinna.",
+      ],
+      system: [
+        "Ég fer yfir töflureiknana og hverjir nota þá.",
+        "Lítið kerfi tekur við: sömu gögn, en með réttindum, sögu og engum tvíverknaði.",
+        "Þegar gögnin eru á einum stað er hægt að bæta agent ofan á.",
+      ],
+      map: [
+        "Í eina viku skoða ég hvernig verkið er unnið og hver gerir hvað.",
+        "Þú færð kort sem sýnir hvert tíminn fer og hvað borgar sig að laga fyrst.",
+        "Kortið er þitt, líka ef einhver annar smíðar.",
+      ],
+      small: [
+        "Þú lýsir verkinu í einni eða tveimur setningum.",
+        "Ég segi þér hvort lítil lausn dugar og hvað hún kostar.",
+        "Ef það borgar sig ekki að smíða neitt segi ég þér það.",
+      ],
+    } satisfies Record<VerdictId, readonly string[]>,
+    summary: "Svör úr AI-athuguninni",
+    note: "Það sem ég vil bæta við:",
   },
   small: {
     title: "Ekkert er of lítið.",
