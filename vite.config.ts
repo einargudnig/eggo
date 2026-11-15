@@ -2,7 +2,36 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import stylex from "@stylexjs/unplugin/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+
+type AssetMetadata = { viteMetadata?: { importedAssets?: Set<string> } };
+
+/**
+ * StyleX appends its CSS to `global.css` and re-emits it under a new hash, updating each chunk's
+ * `importedCss` but not `importedAssets` (where `global.css?url` is recorded). Alchemy copies every
+ * `importedAssets` entry out of the server build, so a stale name fails the deploy. Point it at the new file.
+ */
+const stylexAssetNames = (): Plugin => ({
+  name: "eggo:stylex-asset-names",
+  generateBundle: {
+    order: "post",
+    handler(_options, bundle) {
+      const files = Object.keys(bundle);
+      for (const file of Object.values(bundle)) {
+        const assets =
+          file.type === "chunk" ? (file as AssetMetadata).viteMetadata?.importedAssets : undefined;
+        for (const asset of assets ?? []) {
+          if (asset in bundle) continue;
+          const stem = /^(.*-)[\w-]{8}\.css$/.exec(asset)?.[1];
+          const renamed = stem && files.find((f) => f.startsWith(stem) && f.endsWith(".css"));
+          if (!renamed) continue;
+          assets?.delete(asset);
+          assets?.add(renamed);
+        }
+      }
+    },
+  },
+});
 
 export default defineConfig({
   plugins: [
@@ -19,6 +48,7 @@ export default defineConfig({
       })),
     }),
     stylex({ useCSSLayers: true, devPersistToDisk: true }),
+    stylexAssetNames(),
     viteReact(),
   ],
 });
