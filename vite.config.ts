@@ -4,8 +4,6 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
-type AssetMetadata = { viteMetadata?: { importedAssets?: Set<string> } };
-
 /**
  * StyleX appends its CSS to `global.css` and re-emits it under a new hash, updating each chunk's
  * `importedCss` but not `importedAssets` (where `global.css?url` is recorded). Alchemy copies every
@@ -18,8 +16,7 @@ const stylexAssetNames = (): Plugin => ({
     handler(_options, bundle) {
       const files = Object.keys(bundle);
       for (const file of Object.values(bundle)) {
-        const assets =
-          file.type === "chunk" ? (file as AssetMetadata).viteMetadata?.importedAssets : undefined;
+        const assets = file.type === "chunk" ? file.viteMetadata?.importedAssets : undefined;
         for (const asset of assets ?? []) {
           if (asset in bundle) continue;
           const stem = /^(.*-)[\w-]{8}\.css$/.exec(asset)?.[1];
